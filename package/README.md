@@ -54,6 +54,8 @@ The animal is now registered at the sign it went to. It never comes back on its 
 
 **r2modman / Thunderstore Mod Manager:** click *Install* (Beastkeeper comes with it). To install a downloaded zip: Settings → *Import local mod*.
 
+**Nexus Mods / Vortex:** also on [Nexus Mods](https://www.nexusmods.com/valheim/mods/4969).
+
 **Manual:**
 1. Install Beastkeeper.
 2. Extract the zip.
@@ -123,6 +125,7 @@ Agora o animal fica registrado na placa para onde foi. Ele nunca volta sozinho.
 ### Instalação
 
 **r2modman / Thunderstore Mod Manager:** clique em *Install* (o Beastkeeper vem junto). Para instalar um zip baixado: Settings → *Import local mod*.
+**Nexus Mods / Vortex:** também está no [Nexus Mods](https://www.nexusmods.com/valheim/mods/4969).
 
 **Manual:**
 1. Instale o Beastkeeper.
