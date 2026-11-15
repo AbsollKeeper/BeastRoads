@@ -1,0 +1,10 @@
+{
+  "name": "BeastRoads",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/Felihens/BeastRoads",
+  "description": "Tamed lox, bears and asksvin pull carts. Road signs linked by stone roads send the animal with its loaded cart to another sign on its own.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2351",
+    "DJAventuras-Beastkeeper-0.6.0"
+  ]
+}

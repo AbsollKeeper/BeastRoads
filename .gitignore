@@ -1,0 +1,6 @@
+bin/
+dist/
+package/plugins/
+backup/
+nexus/
+icon512.png

@@ -1,0 +1,25 @@
+BEAST ROADS - HOW TO INSTALL
+============================
+
+Requires BepInEx for Valheim and the Beastkeeper mod.
+
+MANUAL
+1. Install Beastkeeper first.
+2. Extract this zip.
+3. Open the "plugins" folder from the zip.
+4. Copy the "BeastRoads" folder into:
+       Valheim\BepInEx\plugins\
+
+   Result:
+       Valheim\BepInEx\plugins\BeastRoads\BeastRoads.dll
+
+5. Launch the game.
+
+R2MODMAN / THUNDERSTORE MOD MANAGER
+Settings > Import local mod > pick this .zip (don't extract it).
+
+UPDATING
+Delete the old BeastRoads folder first.
+
+Config: press F1 in game (Configuration Manager) or edit
+Valheim\BepInEx\config\felih.BeastRoads.cfg. See README.md.
