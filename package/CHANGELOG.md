@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1
+- The road sign window no longer loses its background after a while. / A janela da placa não perde mais o fundo depois de um tempo.
+
 ## 0.1.0
 - First release. / Primeira versão.
 - Tamed lox, bears and asksvin pull carts (hitch with E, unhitch by holding E on the handle). A lox pulls a full cart (18 slots), an asksvin 13, a bear 9; the cart weighs no more than an empty one. / Lox, ursos e asksvins domados puxam carroças (atrelar com E, soltar segurando E na alça). O lox puxa a carroça cheia (18 espaços), o asksvin 13, o urso 9; a carroça pesa o mesmo que vazia.

@@ -168,13 +168,13 @@ namespace BeastRoads
             Texture2D t = new Texture2D(1, 1);
             t.SetPixel(0, 0, c);
             t.Apply();
-            Object.DontDestroyOnLoad(t);
+            t.hideFlags = HideFlags.HideAndDontSave;   // else the game's clean-up of unused textures deletes it after a while (the window lost its background)
             return t;
         }
 
         private static void Styles()
         {
-            if (_bg != null) return;
+            if (_bg != null && _bg.normal.background != null) return;
             _bg = new GUIStyle(GUI.skin.box) { normal = { background = Tex(new Color(0.08f, 0.07f, 0.06f, 0.94f)) } };
             _panel = new GUIStyle(GUI.skin.box) { padding = new RectOffset(8, 8, 6, 6), normal = { background = Tex(new Color(0f, 0f, 0f, 0.35f)) } };
             _title = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, 0.82f, 0.45f) } };
