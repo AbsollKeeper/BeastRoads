@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- New icon. / Ícone novo.
+- Author is now Absoll, and the GitHub links moved to github.com/AbsollKeeper (the old ones still redirect). / O autor agora é Absoll, e os links do GitHub foram para github.com/AbsollKeeper (os antigos ainda redirecionam).
+- No changes in the game. / Nada muda no jogo.
+
 ## 0.1.1
 - The road sign window no longer loses its background after a while. / A janela da placa não perde mais o fundo depois de um tempo.
 
