@@ -1,6 +1,6 @@
 {
   "name": "BeastRoads",
-  "version_number": "0.1.2",
+  "version_number": "0.1.3",
   "website_url": "https://github.com/AbsollKeeper/BeastRoads",
   "description": "Tamed lox, bears and asksvin pull carts. Road signs linked by stone roads send the animal with its loaded cart to another sign on its own.",
   "dependencies": [

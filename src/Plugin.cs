@@ -14,7 +14,7 @@ namespace BeastRoads
     {
         public const string GUID = "felih.BeastRoads";
         public const string NAME = "Beast Roads";
-        public const string VERSION = "0.1.2";
+        public const string VERSION = "0.1.3";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> Enabled, DetailedLog;

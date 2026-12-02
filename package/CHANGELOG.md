@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- The road sign window has a textured back, a sunk-in panel and buttons that look like the game's. / A janela da placa tem fundo texturizado, um painel afundado e botões com o visual do jogo.
+
 ## 0.1.2
 
 - New icon. / Ícone novo.

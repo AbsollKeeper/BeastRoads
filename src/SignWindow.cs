@@ -172,22 +172,66 @@ namespace BeastRoads
             return t;
         }
 
+        private static Texture2D GameButton(Color fill, Color rim)
+        {
+            const int w = 96, h = 32;
+            Texture2D t = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            t.wrapMode = TextureWrapMode.Clamp;
+            System.Random rnd = new System.Random(7);
+            Color[] px = new Color[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    int edge = Mathf.Min(Mathf.Min(x, w - 1 - x), Mathf.Min(y, h - 1 - y));
+                    Color c;
+                    if (edge == 0) c = new Color(0.05f, 0.045f, 0.04f, 1f);
+                    else if (edge == 1) c = rim;
+                    else
+                    {
+                        float dx = Mathf.Abs(x - (w - 1) * 0.5f) / (w * 0.5f), dy = Mathf.Abs(y - (h - 1) * 0.5f) / (h * 0.5f);
+                        float dark = 1f - 0.32f * Mathf.Clamp01(Mathf.Max(dx * dx, dy * dy));
+                        float grain = 1f + ((float)rnd.NextDouble() - 0.5f) * 0.09f;
+                        float top = y > h - 6 ? 1.06f : 1f;
+                        float k = dark * grain * top;
+                        c = new Color(fill.r * k, fill.g * k, fill.b * k, 1f);
+                    }
+                    px[y * w + x] = c;
+                }
+            t.SetPixels(px);
+            t.Apply();
+            t.hideFlags = HideFlags.HideAndDontSave;
+            return t;
+        }
+
+        private static readonly Color BtnText = new Color(0.95f, 0.9f, 0.78f), BtnRim = new Color(0.6f, 0.55f, 0.45f);
+
+        // normal, hover and pressed looks of one button kind
+        private static GUIStyle Btn(GUIStyle from, Color fill, Color rim, Color text, Color hoverText)
+        {
+            GUIStyle st = new GUIStyle(from) { border = new RectOffset(4, 4, 4, 4) };
+            st.normal.background = GameButton(fill, rim); st.normal.textColor = text;
+            st.hover.background = GameButton(fill * 1.25f, rim * 1.15f); st.hover.textColor = hoverText;
+            st.active.background = GameButton(fill * 0.75f, rim); st.active.textColor = hoverText;
+            st.focused.background = st.normal.background; st.focused.textColor = text;
+            st.onNormal = st.normal; st.onHover = st.hover; st.onActive = st.active;
+            return st;
+        }
+
         private static void Styles()
         {
             if (_bg != null && _bg.normal.background != null) return;
             _bg = new GUIStyle(GUI.skin.box) { normal = { background = Tex(new Color(0.08f, 0.07f, 0.06f, 0.94f)) } };
-            _panel = new GUIStyle(GUI.skin.box) { padding = new RectOffset(8, 8, 6, 6), normal = { background = Tex(new Color(0f, 0f, 0f, 0.35f)) } };
+            _panel = new GUIStyle(GUI.skin.box) { padding = new RectOffset(8, 8, 6, 6), border = Skin.InsetBorder, normal = { background = Skin.Inset() } };
             _title = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, 0.82f, 0.45f) } };
             _head = new GUIStyle(GUI.skin.label) { fontSize = 17, fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, 0.82f, 0.45f) } };
             _text = new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true, normal = { textColor = new Color(0.92f, 0.9f, 0.85f) } };
             _small = new GUIStyle(GUI.skin.label) { fontSize = 13, wordWrap = true, normal = { textColor = new Color(0.7f, 0.68f, 0.62f) } };
             _warn = new GUIStyle(_small) { normal = { textColor = new Color(1f, 0.6f, 0.45f) } };
-            _button = new GUIStyle(GUI.skin.button) { fontSize = 15, fontStyle = FontStyle.Bold,
-                normal = { background = Tex(new Color(0.95f, 0.72f, 0.3f, 0.85f)), textColor = Color.black },
-                hover = { background = Tex(new Color(1f, 0.82f, 0.45f, 0.95f)), textColor = Color.black } };
-            _buttonOff = new GUIStyle(_button) { normal = { background = Tex(new Color(0.25f, 0.23f, 0.2f, 0.9f)), textColor = new Color(0.6f, 0.58f, 0.52f) },
-                hover = { background = Tex(new Color(0.25f, 0.23f, 0.2f, 0.9f)), textColor = new Color(0.6f, 0.58f, 0.52f) } };
-            _close = new GUIStyle(GUI.skin.button) { fontSize = 15, normal = { background = Tex(new Color(0f, 0f, 0f, 0.5f)), textColor = new Color(0.85f, 0.83f, 0.78f) } };
+            // buttons like the game's own (COMO-FAZEMOS-MODS 7b, 2026-12-01)
+            Color dim = new Color(0.58f, 0.56f, 0.5f);
+            _button = Btn(new GUIStyle(GUI.skin.button) { fontSize = 15, fontStyle = FontStyle.Bold }, new Color(0.34f, 0.32f, 0.29f), BtnRim, BtnText, Color.white);
+            _buttonOff = Btn(_button, new Color(0.2f, 0.19f, 0.17f), new Color(0.34f, 0.32f, 0.28f), dim, dim);
+            _close = Btn(new GUIStyle(GUI.skin.button) { fontSize = 15 }, new Color(0.27f, 0.25f, 0.23f), BtnRim * 0.9f, new Color(0.88f, 0.86f, 0.8f), Color.white);
         }
 
         internal static void OnGUI()
@@ -202,13 +246,13 @@ namespace BeastRoads
                 Refresh(p);
             }
             Styles();
+            Skin.Push();   // our scrollbar and text field while this window draws (7b)
             float s = Screen.height / 1080f;
             Matrix4x4 old = GUI.matrix;
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(s, s, 1f));
             float sw = Screen.width / s, sh = Screen.height / s;
             Rect win = new Rect((sw - W) / 2f, (sh - H) / 2f, W, H);
-            GUI.Box(win, GUIContent.none, _bg);
-            GUI.Box(win, GUIContent.none, _bg);
+            Skin.Back(win);   // textured back (7b step 3)
             RoadSign sign = _sign;   // a button below may close the window
 
             GUILayout.BeginArea(new Rect(win.x + 20, win.y + 14, W - 40, H - 28));
@@ -257,6 +301,7 @@ namespace BeastRoads
             }
             GUILayout.EndScrollView();
             GUILayout.EndArea();
+            Skin.Pop();
             GUI.matrix = old;
         }
 
